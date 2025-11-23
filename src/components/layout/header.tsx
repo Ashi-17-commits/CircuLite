@@ -1,5 +1,6 @@
 "use client";
 
+import React from 'react';
 import { useAuth } from '@/hooks/use-auth';
 import { useRouter } from 'next/navigation';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -26,7 +27,9 @@ const useTheme = () => {
     };
 
     React.useEffect(() => {
-        document.documentElement.classList.add('light');
+        if (typeof window !== 'undefined') {
+          document.documentElement.classList.add('light');
+        }
     }, []);
     
     return { theme, toggleTheme };
