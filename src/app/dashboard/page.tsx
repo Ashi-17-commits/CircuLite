@@ -1,20 +1,11 @@
 "use client";
 
 import { useAuth } from '@/hooks/use-auth';
-import { useRouter } from 'next/navigation';
-import { useEffect } from 'react';
 import BusinessDashboard from '@/components/dashboard/overview';
 import { Skeleton } from '@/components/ui/skeleton';
 
 export default function DashboardPage() {
   const { user, loading } = useAuth();
-  const router = useRouter();
-
-  useEffect(() => {
-    if (!loading && user?.role === 'admin') {
-      router.replace('/dashboard/admin');
-    }
-  }, [user, loading, router]);
 
   if (loading || !user || user.role === 'admin') {
     return (

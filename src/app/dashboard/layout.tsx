@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from '@/hooks/use-auth';
 import AppSidebar from '@/components/layout/app-sidebar';
 import Header from '@/components/layout/header';
@@ -16,12 +16,19 @@ export default function DashboardLayout({
 }) {
   const { user, loading } = useAuth();
   const router = useRouter();
+  const pathname = usePathname();
 
   useEffect(() => {
-    if (!loading && !user) {
+    if (loading) return;
+
+    if (!user) {
       router.replace('/login');
+    } else if (user.role === 'admin' && !pathname.startsWith('/dashboard/admin')) {
+      router.replace('/dashboard/admin');
+    } else if (user.role === 'business' && pathname.startsWith('/dashboard/admin')) {
+      router.replace('/dashboard');
     }
-  }, [user, loading, router]);
+  }, [user, loading, router, pathname]);
 
   if (loading || !user) {
     return (
@@ -37,12 +44,12 @@ export default function DashboardLayout({
     );
   }
 
-  // This check is now safe because the layout is wrapped in a client provider
-  if (user.role === 'admin' && !/^\/dashboard\/admin/.test(router.pathname)) {
-      router.replace('/dashboard/admin');
+  // Render a loading state during redirection to prevent flashing of incorrect layout
+  if ((user.role === 'admin' && !pathname.startsWith('/dashboard/admin')) ||
+      (user.role === 'business' && pathname.startsWith('/dashboard/admin'))) {
       return (
           <div className="flex h-screen w-full items-center justify-center bg-background">
-            <p>Redirecting to admin dashboard...</p>
+            <p>Redirecting...</p>
           </div>
       );
   }
