@@ -12,7 +12,7 @@ export default function DashboardPage() {
 
   useEffect(() => {
     if (!loading && user?.role === 'admin') {
-      router.replace('/admin');
+      router.replace('/dashboard/admin');
     }
   }, [user, loading, router]);
 

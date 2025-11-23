@@ -70,7 +70,7 @@ export default function BatchesPage() {
                         <TableCell className="text-right">
                             <Link href={`/dashboard/batches/${batch.id}`} passHref>
                                 <Button variant="ghost" size="icon" asChild>
-                                    <a><ArrowRight className="h-4 w-4" /></a>
+                                    <ArrowRight className="h-4 w-4" />
                                 </Button>
                             </Link>
                         </TableCell>

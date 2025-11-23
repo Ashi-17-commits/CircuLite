@@ -37,6 +37,17 @@ export default function DashboardLayout({
     );
   }
 
+  // This check is now safe because the layout is wrapped in a client provider
+  if (user.role === 'admin' && !/^\/dashboard\/admin/.test(router.pathname)) {
+      router.replace('/dashboard/admin');
+      return (
+          <div className="flex h-screen w-full items-center justify-center bg-background">
+            <p>Redirecting to admin dashboard...</p>
+          </div>
+      );
+  }
+
+
   return (
     <SidebarProvider>
       <div className="flex min-h-screen">
