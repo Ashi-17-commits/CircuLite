@@ -13,16 +13,16 @@ export default function StatsCards() {
 
   const stats = [
     {
-      title: 'Items Processed (Last 30 Days)',
+      title: 'Items Processed (30d)',
       value: totalItems,
       icon: Recycle,
-      description: 'Total items in completed batches',
+      description: 'In completed batches',
     },
     {
-      title: 'Current Circularity',
+      title: 'Latest Batch Circularity',
       value: `${latestCircularity}%`,
       icon: Percent,
-      description: 'Based on the latest completed batch',
+      description: 'From last completed batch',
     },
     {
       title: 'Active Batches',
@@ -33,7 +33,7 @@ export default function StatsCards() {
   ];
 
   return (
-    <div className="grid gap-4 md:grid-cols-3">
+    <div className="grid gap-4 md:grid-cols-3 h-full">
       {stats.map((stat) => (
         <Card key={stat.title}>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
